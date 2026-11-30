@@ -25,9 +25,7 @@ pipeline {
       }
     }
   }
+  post {
+    always { archiveArtifacts artifacts: 'trivy-report.txt', allowEmptyArchive: true }
+  }
 }
-stage('Trivy Security Scan') {
-            steps {
-                sh 'trivy image --scanners vuln --pkg-types os --severity HIGH,CRITICAL --exit-code 1 houda300/taskapp:${BUILD_NUMBER}'
-            }
-        }

@@ -21,7 +21,7 @@ pipeline {
     stage('Deploy K8s') {
       steps {
         sh 'kubectl set image deployment/taskapp taskapp=$IMAGE:$TAG'
-        sh 'kubectl rollout status deployment/taskapp --timeout=180s'
+        sh 'kubectl rollout status deployment/taskapp --timeout=420s'
       }
     }
   }

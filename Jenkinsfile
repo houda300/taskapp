@@ -10,6 +10,12 @@ pipeline {
     stage('Checkout') { steps { checkout scm } }
     stage('Build & Tests') { steps { sh 'mvn clean verify' } }
     stage('Docker Build') { steps { sh 'docker build -t $IMAGE:$TAG .' } }
+    stage('Trivy') {
+      steps {
+        sh 'trivy image --scanners vuln --pkg-types os --severity HIGH,CRITICAL -o trivy-report.txt $IMAGE:$TAG'
+        sh 'trivy image --scanners vuln --pkg-types os --severity CRITICAL --exit-code 1 $IMAGE:$TAG'
+      }
+    }
     stage('Push Docker Hub') {
       steps {
         withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'U', passwordVariable: 'P')]) {
